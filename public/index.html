@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лайф Пати 14+</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🎉 Лайф Пати <span>14+</span></div>
+    <nav>
+      <a href="#" data-tab="events">Мероприятия</a>
+      <a href="#" data-tab="wheel">Колесо</a>
+      <a href="#" data-tab="posts">Новости</a>
+      <a href="#" data-tab="cabinet">Кабинет</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-events" class="tab active">
+      <h1>Мероприятия</h1>
+      <div id="events-list" class="events-grid"></div>
+    </section>
+
+    <section id="tab-wheel" class="tab">
+      <h1>Колесо Фортуны</h1>
+      <p>Крути и получай призы!</p>
+      <div class="wheel-container">
+        <canvas id="wheel-canvas" width="400" height="400"></canvas>
+        <button id="spin-btn">Крутить</button>
+        <div id="wheel-result"></div>
+      </div>
+    </section>
+
+    <section id="tab-posts" class="tab">
+      <h1>Новости</h1>
+      <div id="posts-list"></div>
+    </section>
+
+    <section id="tab-cabinet" class="tab">
+      <h1>Личный кабинет</h1>
+      <div id="cabinet-guest">
+        <div class="auth-tabs">
+          <button data-auth="login" class="active">Вход</button>
+          <button data-auth="register">Регистрация</button>
+        </div>
+        <form id="auth-form">
+          <input type="text" name="name" placeholder="Имя" id="name-field" style="display:none">
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Пароль" required>
+          <button type="submit" id="auth-submit">Войти</button>
+        </form>
+        <p id="auth-error" class="error"></p>
+      </div>
+      <div id="cabinet-user" style="display:none">
+        <p>Привет, <span id="user-name"></span>!</p>
+        <button id="logout-btn">Выйти</button>
+        <h2>Мои билеты</h2>
+        <div id="my-tickets"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="buy-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="buy-title"></h2>
+      <p>Цена: <span id="buy-price"></span>₽</p>
+      <input type="text" id="promo-input" placeholder="Промокод (необязательно)">
+      <button id="check-promo">Применить</button>
+      <p id="promo-status"></p>
+      <p>К оплате: <span id="final-price"></span>₽</p>
+      <button id="buy-confirm">Купить билет</button>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
